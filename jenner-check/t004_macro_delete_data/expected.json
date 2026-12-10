@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-10T04:20:00Z",
+  "_captured_run_id": "r_c48e89d5e3d94438830482a5a00097bf",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set DATA.RETAIL_1 has 6 observations and 8 variables.",
+    "NOTE: There were 6 observations read from the data set DATA.RETAIL_1.",
+    "NOTE: The data set DATA.RETAIL_1 has 5 observations and 8 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

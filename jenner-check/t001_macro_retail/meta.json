@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_macro_retail",
+  "source_file": "discount.sas",
+  "source_blob_sha": "9025afbc35a4481260bc3c69a625fdc4025b22dd",
+  "source_commit": "fc4cfda3b187890c180b1a4dcb6038253f3fef60",
+  "notes": "Wraps their RETAIL macro; mock 6-row retail_1 table built by datalines, libname pointed at current dir, macro variables set as the stored process would."
+}

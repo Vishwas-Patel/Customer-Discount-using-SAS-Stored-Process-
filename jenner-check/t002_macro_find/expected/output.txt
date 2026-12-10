@@ -1,0 +1,11 @@
+                                                    Customer Details             04:16 Thursday, December 10, 2026     1
+
+                   Customer_    Customer_
+            Obs       ID        Name          City      State    Country    Amount         Date    Quantity
+
+             1     BP-11050     Barry Pond    Austin    Texas      USA       1200     10DEC2021        3
+             2     BP-11050     Barry Pond    Austin    Texas      USA        900     05DEC2021        2
+             3     BP-11050     Barry Pond    Austin    Texas      USA       1500     28NOV2021        4
+             4     BP-11050     Barry Pond    Austin    Texas      USA       1700     20NOV2021        5
+             5     BP-11050     Barry Pond    Austin    Texas      USA       2100     02NOV2021        6
+

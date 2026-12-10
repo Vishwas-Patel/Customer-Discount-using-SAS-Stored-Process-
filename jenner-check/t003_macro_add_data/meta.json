@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_macro_add_data",
+  "source_file": "add data.sas",
+  "source_blob_sha": "7460777d62d9e8261094c667a2264efb2e3160ab",
+  "source_commit": "fc4cfda3b187890c180b1a4dcb6038253f3fef60",
+  "notes": "Their Add_Data macro; mock retail_1 and macro variables; libname line removed in favour of a local one."
+}

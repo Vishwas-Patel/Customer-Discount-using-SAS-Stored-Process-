@@ -1,0 +1,43 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname data ".";
+NOTE: Library DATA assigned path=..
+5          data data.retail_1;
+6            length Customer_ID $10 Customer_Name $30 City $20 State $20 Country $20;
+7            input Customer_ID $ Customer_Name &  City $ State $ Country $ Amount Date :date9. Quantity;
+8            format Date date9.;
+9            datalines;
+16         ;
+17         run;
+
+NOTE: The data set DATA.RETAIL_1 has 6 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         %let Customer_ID=BP-11050;
+20         %let Customer_Name=Barry Pond;
+21
+22         /*find customer*/
+23         %macro find(Customer_ID,Customer_Name);
+24         title "Customer Details";
+25         proc print data=data.retail_1;
+26         where Customer_ID like "&Customer_ID%" or Customer_Name like "&Customer_Name%";
+27         run;
+28         title;
+29         %mend find;
+30         %find(Customer_ID=&Customer_ID,
+31         Customer_Name=&Customer_Name);
+
+NOTE: There were 5 observations read from the data set DATA.RETAIL_1.
+      WHERE (Customer_ID like 'BP-11050%') or (Customer_Name like 'Barry Pond%');
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32

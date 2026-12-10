@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_macro_delete_data",
+  "source_file": "delete data.sas",
+  "source_blob_sha": "82afe7c94770a9f9248b9887fcb660e039a4df0c",
+  "source_commit": "fc4cfda3b187890c180b1a4dcb6038253f3fef60",
+  "notes": "Their delete_data macro; mock retail_1 and macro variables; libname redirected."
+}

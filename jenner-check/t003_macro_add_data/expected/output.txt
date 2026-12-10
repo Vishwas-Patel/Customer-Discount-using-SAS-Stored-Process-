@@ -1,0 +1,7 @@
+                                                   The Jenner System             04:17 Thursday, December 10, 2026     1
+
+               Customer_    Customer_
+        Obs       ID        Name          City      State            Country    Amount         Date    Quantity
+
+         7     NP-20001     New Person    Boston    Massachusetts      USA       1800     11DEC2021        2
+
