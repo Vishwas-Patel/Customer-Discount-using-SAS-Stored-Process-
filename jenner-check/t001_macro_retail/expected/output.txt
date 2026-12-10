@@ -1,0 +1,30 @@
+                                           Customer Discount for Current day     04:16 Thursday, December 10, 2026     1
+
+Customer_ID  Customer_Name                        Date   Agg_Amt
+----------------------------------------------------------------
+BP-11050     Barry Pond                      10DEC2021      1200
+                                           Customer Discount for current week    04:16 Thursday, December 10, 2026     2
+
+Customer_ID  Customer_Name                    Agg_Amt
+-----------------------------------------------------
+BP-11050     Barry Pond                          2100
+                                          Customer Discount for Current month    04:16 Thursday, December 10, 2026     3
+
+Customer_ID  Customer_Name                    Agg_Amt
+-----------------------------------------------------
+BP-11050     Barry Pond                          5300
+                               Customer Discount for Current month and permanent customer                              4
+                                                                                 04:16 Thursday, December 10, 2026
+
+Customer_ID  Customer_Name                   MONTH_CNT   Agg_Amt
+----------------------------------------------------------------
+BP-11050     Barry Pond                              4      5300
+                                           Customer Discount for Current year    04:16 Thursday, December 10, 2026     5
+
+Customer_ID  Customer_Name                    Agg_Amt
+-----------------------------------------------------
+                               Customer Discount for Current year and permanent customer                               6
+                                                                                 04:16 Thursday, December 10, 2026
+
+Customer_ID  Customer_Name                   YEAR_CNT   Agg_Amt
+---------------------------------------------------------------

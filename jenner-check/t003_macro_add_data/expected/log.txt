@@ -1,0 +1,82 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname data ".";
+NOTE: Library DATA assigned path=..
+5          data data.retail_1;
+6            length Customer_ID $10 Customer_Name $30 City $20 State $20 Country $20;
+7            input Customer_ID $ Customer_Name &  City $ State $ Country $ Amount Date :date9. Quantity;
+8            format Date date9.;
+9            datalines;
+16         ;
+17         run;
+
+NOTE: The data set DATA.RETAIL_1 has 6 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         %let Customer_ID=NP-20001;
+20         %let Customer_Name=New Person;
+21         %let City=Boston;
+22         %let State=Massachusetts;
+23         %let Country=USA;
+24         %let Amount=1800;
+25         %let Date=11DEC2021;
+26         %let Quantity=2;
+27
+28
+29         /*Add data into database*/
+30         %macro Add_Data(Customer_ID,Customer_Name,
+31         City,State,Country,Amount,Date,Quantity);
+32         data data.retail_1;
+33             set data.retail_1 end=eof;
+34             output;
+35
+36             if eof then do;
+37                 Customer_ID = "&Customer_ID";
+38                 Customer_Name = "&Customer_Name";
+39         		City = "&City";
+40         		State = "&State";
+41         		Country = "&Country";
+42         		Amount= &Amount;
+43         		Date = "&Date"d;
+44         		Quantity = &Quantity;
+45
+46                 output;
+47             end;
+48         run;
+49         proc print data=data.retail_1;
+50         where Customer_ID = "&Customer_ID";
+51         run;
+52         %mend Add_Data;
+53
+54
+55
+56         %Add_Data(Customer_ID=&Customer_ID,
+57         Customer_Name=&Customer_Name,
+58         City=&City,
+59         State=&State,
+60         Country=&Country,
+61         Amount=&Amount,
+62         Date=&Date,
+63         Quantity=&Quantity);
+
+NOTE: There were 6 observations read from the data set DATA.RETAIL_1.
+NOTE: The data set DATA.RETAIL_1 has 7 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set DATA.RETAIL_1.
+      WHERE Customer_ID='NP-20001';
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

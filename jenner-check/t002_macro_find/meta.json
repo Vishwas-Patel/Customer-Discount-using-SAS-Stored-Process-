@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_find",
+  "source_file": "find customer.sas",
+  "source_blob_sha": "a92f31ae5ac604fa8ae30c544159f47cfd905a02",
+  "source_commit": "fc4cfda3b187890c180b1a4dcb6038253f3fef60",
+  "notes": "Their find macro (first call only); mock retail_1 and macro variables; libname redirected."
+}

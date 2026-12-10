@@ -1,0 +1,159 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname data ".";
+NOTE: Library DATA assigned path=..
+5          data data.retail_1;
+6            length Customer_ID $10 Customer_Name $30 City $20 State $20 Country $20;
+7            input Customer_ID $ Customer_Name &  City $ State $ Country $ Amount Date :date9. Quantity;
+8            format Date date9.;
+9            datalines;
+16         ;
+17         run;
+
+NOTE: The data set DATA.RETAIL_1 has 6 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         %let CURR_DAY=10DEC2021;
+20         %let Customer_ID=BP-11050;
+21
+22
+23
+24         %MACRO RETAIL(CURR_DAY,Customer_ID);
+25         %let WEEK= "&CURR_DAY"D - 7;
+26         %let MONTH= "&CURR_DAY"D - 30;
+27         %let YEAR= "&CURR_DAY"D - 365;
+28
+29         /*for one day discount*/
+30         title "Customer Discount for Current day";
+31         proc sql;
+32         select  distinct Customer_ID,Customer_Name,Date
+33         ,sum(Amount) as Agg_Amt
+34         from data.retail_1
+35         where Date = "&CURR_DAY"d
+36         and Customer_ID = "&Customer_ID"
+37         group by Customer_ID
+38         having Agg_Amt >= 1000;
+39         quit;
+40         title;
+41
+42
+43
+44         /*for week*/
+45         title "Customer Discount for current week";
+46         proc sql;
+47         select  distinct Customer_ID,Customer_Name
+48         ,sum(Amount) as Agg_Amt
+49         from data.retail_1
+50         where Date between &WEEK AND  "&CURR_DAY"d
+51         and Customer_ID = "&Customer_ID"
+52         group by Customer_ID
+53         having Agg_Amt >= 2000;
+54         quit;
+55         title;
+56
+57         /*for one month*/
+58         title "Customer Discount for Current month";
+59         proc sql;
+60         select  distinct Customer_ID,Customer_Name
+61         ,sum(Amount) as Agg_Amt
+62         from data.retail_1
+63         where Date between &MONTH AND  "&CURR_DAY"d
+64         and Customer_ID = "&Customer_ID"
+65         group by Customer_ID
+66         having Agg_Amt >= 5000;
+67         quit;
+68         title;
+69
+70
+71         /*for one month and count*/
+72         title "Customer Discount for Current month and permanent customer";
+73         proc sql;
+74         select  distinct Customer_ID,Customer_Name
+75         , COUNT(Amount) AS MONTH_CNT
+76         ,sum(Amount) as Agg_Amt
+77         from data.retail_1
+78         where Date between &MONTH AND "&CURR_DAY"d
+79         and Customer_ID = "&Customer_ID"
+80         group by Customer_ID
+81         having Agg_Amt >= 5000
+82         AND MONTH_CNT >= 4;
+83         quit;
+84         title;
+85
+86
+87         /*for one year*/
+88         title "Customer Discount for Current year";
+89         proc sql;
+90         select  distinct Customer_ID,Customer_Name
+91         ,sum(Amount) as Agg_Amt
+92         from data.retail_1
+93         where Date between &YEAR AND  "&CURR_DAY"d
+94         and Customer_ID = "&Customer_ID"
+95         group by Customer_ID
+96         having Agg_Amt >= 8000;
+97         quit;
+98         title;
+99
+100        /*for one year and count*/
+101        title "Customer Discount for Current year and permanent customer";
+102        proc sql;
+103        select  distinct Customer_ID,Customer_Name
+104        , COUNT(Amount) AS YEAR_CNT
+105        ,sum(Amount) as Agg_Amt
+106        from data.retail_1
+107        where Date between &YEAR AND  "&CURR_DAY"d
+108        and Customer_ID = "&Customer_ID"
+109        group by Customer_ID
+110        having Agg_Amt >= 8000
+111        AND YEAR_CNT >= 6;
+112        quit;
+113        title;
+114
+115        %MEND RETAIL;
+116
+117        %RETAIL(CURR_DAY=&CURR_DAY,
+118        Customer_ID =&Customer_ID);
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: No rows were selected.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: No rows were selected.
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
